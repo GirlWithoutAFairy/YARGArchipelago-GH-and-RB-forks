@@ -51,7 +51,7 @@ class YARGGuitarHeroWarriorsOfRock(World):
         #force enable default setlist if no setlists are enabled in the yaml (stops a gen crash)
         enabledsets = set(self.options.enabled_setlists.value)
         if set(enabledsets) == set():
-            enabledsets.add("GuitarHeroWarriorsOfRock")
+            enabledsets.add("Guitar Hero Warriors Of Rock")
 
         #Build up song list out of songs in selected setlists
         for index, data in Songs.items():
@@ -79,6 +79,10 @@ class YARGGuitarHeroWarriorsOfRock(World):
         if self.options.shuffle_vocals:
             shuffledinstruments += 1
             self.instrumentlist.append("vocals")
+        if self.options.shuffle_rhythm:
+            shuffledinstruments += 1
+            self.instrumentlist.append("rhythm5F")
+
 
         #Enable Instrument Shuffle only if 2 or more instruments were selected
         if shuffledinstruments >= 2:
@@ -101,6 +105,9 @@ class YARGGuitarHeroWarriorsOfRock(World):
                         compatableinstruments += 1
                 if self.options.shuffle_vocals:
                     if type((Songs.get(song)).vocals) == int:
+                        compatableinstruments += 1
+                if self.options.shuffle_rhythm:
+                    if type((Songs.get(song)).rhythm5F) == int:
                         compatableinstruments += 1
                 
                 if compatableinstruments == 0:
@@ -127,6 +134,9 @@ class YARGGuitarHeroWarriorsOfRock(World):
                             compatiblesong = True
                     if x == "vocals":
                         if type((Songs.get(song)).vocals) == int:
+                            compatiblesong = True
+                    if x == "rhythm5F":
+                        if type((Songs.get(song)).rhythm5F) == int:
                             compatiblesong = True
                 if compatiblesong == False:
                     raise OptionError(f"Instrument Shuffle failed: Remove incompatible instrument: {x} ")
@@ -188,6 +198,11 @@ class YARGGuitarHeroWarriorsOfRock(World):
                                 self.songinstruments[tempsonglist[tempindex]] = "vocals"
                                 tempsonglist.remove(tempsonglist[tempindex])
                                 combosuccess = True
+                        if x == "rhythm5F":
+                            if type((Songs.get(tempsonglist[tempindex])).rhythm5F) == int:
+                                self.songinstruments[tempsonglist[tempindex]] = "rhythm5F"
+                                tempsonglist.remove(tempsonglist[tempindex])
+                                combosuccess = True        
                         loopnumber += 1
         
             #Apply a random instrument to each song
@@ -220,6 +235,17 @@ class YARGGuitarHeroWarriorsOfRock(World):
                         if type((Songs.get(song)).vocals) == int:
                             self.songinstruments[song] = "vocals"
                             combosuccess = True
+                    if self.instrumentlist[tempindex] == "rhythm5F":
+                        if type((Songs.get(song)).rhythm5F) == int:
+                            self.songinstruments[song] = "rhythm5F"
+                            combosuccess = True
+                    
+
+            
+                    
+
+
+
 
         #Determine starting song and goal song
         starting_song_index = self.random.randint(0,(len(self.selectedsonglist) - 1))
@@ -252,6 +278,8 @@ class YARGGuitarHeroWarriorsOfRock(World):
                 self.startinginstrument = "Drums"
             if self.songinstruments[self.starting_song] == "vocals":
                 self.startinginstrument = "Vocals"
+            if self.songinstruments[self.starting_song] == "rhythm5F":
+                self.startinginstrument = "Rhythm"
             pushedinstrument = self.create_item(self.startinginstrument)
             self.push_precollected(pushedinstrument)
 
@@ -307,6 +335,8 @@ class YARGGuitarHeroWarriorsOfRock(World):
                 instname = "Drums"
             if inst == "vocals":
                 instname = "Vocals"
+            if inst == "rhythm5F":
+                instname = "Rhythm"
             self.multiworld.completion_condition[self.player] = lambda state: (
                 state.has_all((itemnamefromindex(self.selectedsonglist[goal_song_index]), instname), self.player) and state.has("YARG Gem", self.player, self.yarggemamount)
             )

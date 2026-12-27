@@ -58,7 +58,7 @@ class ExcludedSongs(OptionSet):
     "Song Name" by Artist
 
     Example:
-    "Oh, Krissy Baby!" by WhyLucas
+    "Beat It" by Michael Jackson
     """
 
     display_name = "Excluded Songs"
@@ -163,6 +163,14 @@ class ShuffleBass(Toggle):
 
     display_name = "Shuffle Bass"
 
+class ShuffleRhythm(Toggle):
+    """
+    Shuffle the 5 fret rhythm guitar
+    into the multiworld.
+    """
+
+    display_name = "Shuffle Rhythm"
+
 class ShuffleDrums(Toggle):
     """
     Shuffle the drums
@@ -170,7 +178,7 @@ class ShuffleDrums(Toggle):
     """
 
     display_name = "Shuffle Drums"
-
+ 
 class ShuffleVocals(Toggle):
     """
     Shuffle the microphone
@@ -186,11 +194,12 @@ class YARGGuitarHeroWarriorsOfRockOptions(PerGameCommonOptions):
     goal_song_visibility: GoalSongVisibility
     deathlink: DeathLink
     enabled_setlists: EnabledSetlists
-    excluded_songs: ExcludedSongs
+    excluded_songs: ExcludedSongs    
     energylink: EnergyLink
     instrument_shuffle: InstrumentShuffle
     shuffle_guitar: ShuffleGuitar
     shuffle_bass: ShuffleBass
+    shuffle_rhythm: ShuffleRhythm
     shuffle_drums: ShuffleDrums
     shuffle_vocals: ShuffleVocals
 
@@ -202,7 +211,7 @@ option_groups = [
     OptionGroup(
         "Instrument Shuffle",
         [InstrumentShuffle, ShuffleGuitar, ShuffleBass, ShuffleDrums, 
-        ShuffleVocals]
+        ShuffleRhythm, ShuffleVocals]
     ),
     OptionGroup(
         "Visibility Options",
