@@ -180,4 +180,5 @@ All the above setlists and warnings apply.
  - Go Down in History
  - Classical Keys Pack 3
  - Children's Keys Pack 3
+ - Christmas Keys 3
 
