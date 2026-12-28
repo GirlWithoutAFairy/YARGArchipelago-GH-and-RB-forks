@@ -119,8 +119,8 @@ If you desire to play Co-op without the Solo versions of charts appearing in you
 
 The Guitar Battles can be slightly boring to play alone and they are also not licensed songs. They have been made optional because some people will likely want to just exclude them. Do note that the Guitar Battles are the only songs to support the Rhythm Guitar instrument. If you enable Rhythm Guitar within Instrument Shuffle without this setlist enabled, generation is likely to fail.
 
-### Guitar Hero Warriors of Rock
-- Guitar Hero Warriors of Rock
+### Guitar Hero Warriors Of Rock
+- Guitar Hero Warriors Of Rock
 
 ### Band Hero
 - Band Hero
